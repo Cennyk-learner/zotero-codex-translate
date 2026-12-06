@@ -20,6 +20,8 @@ export async function showConfirmationDialog(
     translateMode: string;
     translateModel: string;
     reasoningEffort: string;
+    serviceTier: string;
+    autoExtractGlossary: boolean;
   };
 }> {
   const dialogData: { [key: string | number]: any } = {
@@ -27,6 +29,8 @@ export async function showConfirmationDialog(
     translateMode: getPref("translateMode"),
     translateModel: getPref("translateModel"),
     reasoningEffort: getPref("reasoningEffort"),
+    serviceTier: getPref("serviceTier"),
+    autoExtractGlossary: getPref("autoExtractGlossary"),
   };
   const articleTitle =
     articleInfo?.title || getString("confirm-article-unknown");
@@ -186,6 +190,27 @@ export async function showConfirmationDialog(
       namespace: "html",
       id: "codexpdf-model-controls",
     })
+    .addCell(7, 0, {
+      tag: "label",
+      namespace: "html",
+      children: [
+        {
+          tag: "input",
+          namespace: "html",
+          id: "codexpdf-glossary",
+          attributes: {
+            type: "checkbox",
+            "data-bind": "autoExtractGlossary",
+            "data-prop": "checked",
+          },
+        },
+        {
+          tag: "span",
+          namespace: "html",
+          properties: { textContent: getString("confirm-glossary") },
+        },
+      ],
+    })
     .addButton(getString("confirm-yes"), "confirm")
     .addButton(getString("confirm-cancel"), "cancel")
     .setDialogData(dialogData)
@@ -197,9 +222,10 @@ export async function showConfirmationDialog(
     "codexpdf-model-controls",
   );
   if (host) {
-    await mountModelControls(host, (model, effort) => {
+    await mountModelControls(host, (model, effort, serviceTier) => {
       dialogData.translateModel = model;
       dialogData.reasoningEffort = effort;
+      dialogData.serviceTier = serviceTier;
     });
     dialogHelper.window?.sizeToContent();
   }
@@ -211,6 +237,8 @@ export async function showConfirmationDialog(
       setPref("translateMode", dialogData.translateMode);
       setPref("translateModel", dialogData.translateModel);
       setPref("reasoningEffort", dialogData.reasoningEffort);
+      setPref("serviceTier", dialogData.serviceTier);
+      setPref("autoExtractGlossary", dialogData.autoExtractGlossary);
       return {
         action: "confirm",
         data: dialogData as {
@@ -218,6 +246,8 @@ export async function showConfirmationDialog(
           translateMode: string;
           translateModel: string;
           reasoningEffort: string;
+          serviceTier: string;
+          autoExtractGlossary: boolean;
         },
       };
     } else {

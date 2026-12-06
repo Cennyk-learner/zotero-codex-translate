@@ -46,6 +46,7 @@ confirm-translate-model = Translation model
 confirm-translate-mode = Translation mode
 confirm-target-language = Target language
 confirm-yes = Confirm
+confirm-glossary = Extract terms first for consistent wording across batches (slower)
 confirm-cancel = Cancel
 
 task-no-pdf = No PDF found for translation
@@ -81,6 +82,7 @@ task-stage-ParseParagraphs= Parsing paragraphs
 task-stage-ParseFormulasAndStyles = Parsing formulas & styles
 task-stage-RemoveCharDescent = Correcting character offset
 task-stage-TranslateParagraphs = Translating paragraphs
+task-stage-ExtractGlossary = Extracting terms
 task-stage-Typesetting = Typesetting
 task-stage-AddFonts = Adding fonts
 task-stage-GenerateDrawingInstructions = Exporting PDF
@@ -98,6 +100,9 @@ task-retry-tip = Only failed tasks can be retried
 
 codex-model = Codex model
 codex-effort = Reasoning effort
+codex-speed = Speed
+codex-speed-standard = Standard
+codex-speed-fast = Fast (priority, higher usage)
 codex-default = Use Codex default
 codex-custom = Enter a model ID
 layoutModel-local = Local DocLayout-YOLO

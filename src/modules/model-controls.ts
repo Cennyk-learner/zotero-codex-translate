@@ -39,12 +39,13 @@ async function readModels(): Promise<Model[]> {
 
 export async function mountModelControls(
   host: Element,
-  changed: (model: string, effort: string) => void,
+  changed: (model: string, effort: string, serviceTier: string) => void,
 ) {
   const doc = host.ownerDocument!;
   const catalog = await readModels();
   let model = getPref("translateModel") || "";
   let effort = getPref("reasoningEffort") || "";
+  let serviceTier = getPref("serviceTier") || "";
   const standard = getString("codex-default");
   function menu(labelKey: string) {
     const row = doc.createElementNS(html, "div") as HTMLDivElement;
@@ -90,6 +91,11 @@ export async function mountModelControls(
   input.hidden = models.list.value !== custom;
   input.value = input.hidden ? "" : model;
   const efforts = menu("codex-effort");
+  const speed = menu("codex-speed");
+  option(speed.popup, useDefault, standard);
+  option(speed.popup, "default", getString("codex-speed-standard"));
+  option(speed.popup, "fast", getString("codex-speed-fast"));
+  speed.list.value = serviceTier || useDefault;
   function refreshEfforts() {
     const allowed = catalog
       .find((m) => m.slug === model)
@@ -113,15 +119,19 @@ export async function mountModelControls(
           : selected;
     if (!input.hidden) input.focus();
     refreshEfforts();
-    changed(model, effort);
+    changed(model, effort, serviceTier);
   });
   input.addEventListener("input", () => {
     model = input.value.trim();
     refreshEfforts();
-    changed(model, effort);
+    changed(model, effort, serviceTier);
   });
   efforts.list.addEventListener("command", () => {
     effort = efforts.list.value === useDefault ? "" : efforts.list.value;
-    changed(model, effort);
+    changed(model, effort, serviceTier);
+  });
+  speed.list.addEventListener("command", () => {
+    serviceTier = speed.list.value === useDefault ? "" : speed.list.value;
+    changed(model, effort, serviceTier);
   });
 }

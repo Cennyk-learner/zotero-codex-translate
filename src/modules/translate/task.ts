@@ -69,6 +69,9 @@ async function addTasksToQueueFromTasks(tasksToQueue: TranslationTaskData[]) {
     task.translateModel = confirmResult.data?.translateModel ?? translateModel;
     task.reasoningEffort =
       confirmResult.data?.reasoningEffort ?? getPref("reasoningEffort");
+    task.serviceTier = confirmResult.data?.serviceTier ?? task.serviceTier;
+    task.autoExtractGlossary =
+      confirmResult.data?.autoExtractGlossary ?? task.autoExtractGlossary;
     task.targetLanguage = confirmResult.data?.targetLanguage ?? targetLanguage;
   }
   addon.data.task.translationGlobalQueue.push(...accepted);
@@ -269,6 +272,8 @@ async function createTranslationTask(
   return {
     pdfId: newJobID(),
     reasoningEffort: getPref("reasoningEffort"),
+    serviceTier: getPref("serviceTier"),
+    requestConcurrency: getPref("requestConcurrency"),
     dualMode: getPref("dualMode"),
     enhanceCompatibility: getPref("enhanceCompatibility"),
     ocrWorkaround: getPref("ocrWorkaround"),

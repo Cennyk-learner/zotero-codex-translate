@@ -2,6 +2,8 @@
 pref("runtimePath", "");
 pref("codexPath", "");
 pref("reasoningEffort", "");
+pref("serviceTier", "");
+pref("requestConcurrency", 4);
 pref("layoutAddress", "");
 pref("targetLanguage", "zh-CN");
 pref("translateMode", "dual");

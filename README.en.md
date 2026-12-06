@@ -1,6 +1,6 @@
 # Bilingual PDF Translate
 
-Translate an entire research paper in **Zotero** with your **local Codex CLI**. The default PDF places the original page on the left and the Simplified Chinese translation on the right. Choose a model and reasoning effort for each job, then read the resulting attachment inside Zotero.
+Translate an entire research paper in **Zotero** with your **local Codex CLI**. The default PDF places the original page on the left and the Simplified Chinese translation on the right. Choose a model, reasoning effort and speed for each job, then read the resulting attachment inside Zotero.
 
 [**Download the Zotero plugin (.xpi)**](https://github.com/Cennyk-learner/zotero-codex-translate/releases/latest/download/zotero-codex-translate.xpi) · [Releases and source code](https://github.com/Cennyk-learner/zotero-codex-translate/releases) · [中文指南](README.md)
 
@@ -19,7 +19,7 @@ Tested on Windows with **Zotero 10.0.10**. The manifest targets Zotero 7.0 throu
 ## Translate your first paper
 
 1. In your Zotero library, right-click a **PDF attachment** and choose **Translate PDF with Codex**. If an item has multiple PDFs, select the individual attachment to translate just that file.
-2. Choose the target language, **Bilingual mode**, **Codex model**, and **Reasoning effort**, then confirm. The plugin processes the whole PDF. **Use Codex default** follows your CLI configuration.
+2. Choose the target language, **Bilingual mode**, **Codex model**, **Reasoning effort** and **Speed**, then confirm. **Use Codex default** follows the corresponding CLI setting.
 3. Zotero opens the new attachment when the translation finishes. Existing annotations remain available on the original PDF. To see progress, retry a failed job or reopen the result, go to **View → View Codex PDF translation tasks**.
 
 | If you want to…                                                    | Use this option                                                                 |
@@ -30,6 +30,12 @@ Tested on Windows with **Zotero 10.0.10**. The manifest targets Zotero 7.0 throu
 | Open common actions from the keyboard                              | `Ctrl+Shift+B` translates and `Ctrl+Shift+H` opens tasks. On macOS, use `Cmd`   |
 
 ## Troubleshooting and data use
+
+**How do I enable Fast?** Choose **Speed → Fast (priority, higher usage)** in settings or in the translation dialog. Fast requires a supported model and account. Choose **Standard** to request standard service, or leave **Use Codex default** selected to inherit your CLI configuration. The plugin remembers the last confirmed selection. [Codex speed settings](https://developers.openai.com/codex/speed) · [Plugin translation benchmark](docs/translation-benchmark.md)
+
+**Which effort works for English papers translated into Chinese?** We recommend **GPT-6.2 Sol with medium effort and Standard speed** for everyday reading. On a three-page scientific sample, Standard medium took 21–24 seconds and Standard max took 55–145 seconds. Both preserved all ten facts checked. [Results, translations and reproduction steps](docs/translation-benchmark.md)
+
+**When should I extract a glossary?** For everyday reading, translate directly. For papers that introduce terms and reuse them across sections, enable glossary extraction in the confirmation window to share the chosen wording across batches. The plugin remembers the last choice. Settings also let you adjust concurrent model requests from 1 to 8, with a default of 4.
 
 **Where does my paper go?** PDF extraction, layout and attachment import run on your computer. Codex CLI sends the text for translation to the model service configured in your CLI, using your account's allowance. The default layout engine runs DocLayout-YOLO locally.
 

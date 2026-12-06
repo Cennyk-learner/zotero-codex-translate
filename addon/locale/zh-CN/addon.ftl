@@ -45,6 +45,7 @@ confirm-enable-ocr-workaround-description = 当您的扫描/图片版 PDF 文件
 confirm-translate-model = 翻译模型
 confirm-translate-mode = 翻译模式
 confirm-target-language = 目标语言
+confirm-glossary = 翻译前提取术语，统一跨段译名（较慢）
 confirm-yes = 确认
 confirm-cancel = 取消
 
@@ -82,6 +83,7 @@ task-stage-ParseParagraphs= 正在解析段落
 task-stage-ParseFormulasAndStyles = 正在解析公式&样式
 task-stage-RemoveCharDescent = 正在修正字符偏移量
 task-stage-TranslateParagraphs = 正在翻译段落
+task-stage-ExtractGlossary = 提取术语
 task-stage-Typesetting = 正在排版
 task-stage-AddFonts = 正在添加字体
 task-stage-GenerateDrawingInstructions = 正在导出 PDF 页面
@@ -99,6 +101,9 @@ task-retry-tip = 只能重试失败的任务
 
 codex-model = Codex 模型
 codex-effort = 推理强度
+codex-speed = 速度模式
+codex-speed-standard = 标准
+codex-speed-fast = Fast（优先处理，额度消耗较高）
 codex-default = 跟随本机 Codex
 codex-custom = 手动输入模型 ID
 layoutModel-local = 本地 DocLayout-YOLO

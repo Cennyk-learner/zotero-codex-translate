@@ -10,6 +10,8 @@ declare namespace _ZoteroTypes {
       "runtimePath": string;
       "codexPath": string;
       "reasoningEffort": string;
+      "serviceTier": string;
+      "requestConcurrency": number;
       "layoutAddress": string;
       "targetLanguage": string;
       "translateMode": string;

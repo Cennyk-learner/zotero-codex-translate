@@ -65,6 +65,7 @@ async function runSmoke() {
       pref("runtimePath", config.runtime);
       pref("translateMode", "all");
       pref("targetLanguage", "zh-CN");
+      pref("autoExtractGlossary", true);
       const pane = Zotero.PreferencePanes.pluginPanes.find(
         (p) => p.pluginID === "codex-pdf-translate@local.zotero",
       );
@@ -88,7 +89,30 @@ async function runSmoke() {
         "medium"
       )
         throw Error("Preferences did not persist the effort");
+      const speed = prefs.document.getElementById("codexpdf-codex-speed");
+      if (speed.value !== "@default") throw Error("Unexpected initial speed");
+      speed.value = "default";
+      speed.dispatchEvent(new prefs.Event("command", { bubbles: true }));
+      if (
+        Zotero.Prefs.get("extensions.zotero.codexpdf.serviceTier", true) !==
+        "default"
+      )
+        throw Error("Preferences did not persist Standard speed");
       log.preferences = true;
+      const parallel = prefs.document.getElementById(
+        "codexpdf-request-concurrency",
+      );
+      if (!parallel || parallel.valueAsNumber !== 4)
+        throw Error("Missing default concurrency");
+      parallel.value = "3";
+      parallel.dispatchEvent(new prefs.Event("change", { bubbles: true }));
+      if (
+        Zotero.Prefs.get(
+          "extensions.zotero.codexpdf.requestConcurrency",
+          true,
+        ) !== 3
+      )
+        throw Error("Concurrency preference was not saved as a number");
       const installed = await AddonManager.getAddonByID(pane.pluginID);
       const launch = Zotero.launchURL;
       try {
@@ -143,6 +167,12 @@ async function runSmoke() {
         input.dispatchEvent(new dlg.Event("input", { bubbles: true }));
       }
       choose(effort, config.effort);
+      const speedControl = d.getElementById("codexpdf-codex-speed");
+      if (speedControl.value !== "default") throw Error("Missing saved speed");
+      choose(speedControl, config.serviceTier);
+      const glossary = d.getElementById("codexpdf-glossary");
+      if (!glossary?.checked) throw Error("Missing saved glossary choice");
+      glossary.click();
       await step("confirming translation");
       d.getElementById("confirm").click();
     } else {
@@ -165,17 +195,29 @@ async function runSmoke() {
     );
     if (
       task.translateModel !== config.model ||
-      task.reasoningEffort !== config.effort
+      task.reasoningEffort !== config.effort ||
+      task.serviceTier !== config.serviceTier ||
+      Zotero.Prefs.get("extensions.zotero.codexpdf.serviceTier", true) !==
+        config.serviceTier ||
+      task.requestConcurrency !== 3 ||
+      task.autoExtractGlossary !== false ||
+      Zotero.Prefs.get(
+        "extensions.zotero.codexpdf.autoExtractGlossary",
+        true,
+      ) !== false
     )
       throw Error("Job options differ from the confirmation");
     log.jobID = task.pdfId;
+    log.serviceTier = task.serviceTier;
+    log.requestConcurrency = task.requestConcurrency;
+    log.autoExtractGlossary = task.autoExtractGlossary;
     if (resume && task.pdfId !== resume.job)
       throw Error("Recovered a different job");
     if (config.restart && !resume) {
-      await waitFor(
-        () => task.status === "translating",
-        "running job to restart",
-      );
+      await waitFor(() => {
+        if (task.status === "failed") throw Error(task.error);
+        return task.status === "translating";
+      }, "running job to restart");
       await IOUtils.writeJSON(resumePath, {
         job: task.pdfId,
         parent: parent.id,

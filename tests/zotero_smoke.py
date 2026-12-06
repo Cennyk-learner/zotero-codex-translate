@@ -37,6 +37,7 @@ def main():
     parser.add_argument("--runtime", default="")
     parser.add_argument("--model", required=True)
     parser.add_argument("--effort", default="low")
+    parser.add_argument("--service-tier", choices=["default", "fast"], default="default")
     parser.add_argument("--restart", action="store_true")
     args = parser.parse_args()
     work = ROOT / ".test-work"
@@ -49,7 +50,7 @@ def main():
     pdf = folder / "Two columns 示例.pdf"
     create_pdf(pdf)
     fixture = dict(data=str(data), pdf=str(pdf), model=args.model, effort=args.effort, runtime=args.runtime,
-                   restart=args.restart, xpi=str(ROOT / "dist/zotero-codex-translate.xpi"))
+                   serviceTier=args.service_tier, restart=args.restart, xpi=str(ROOT / "dist/zotero-codex-translate.xpi"))
     (profile / "fixture.json").write_text(json.dumps(fixture), encoding="utf-8")
     prefs = {"extensions.zotero.useDataDir": True, "extensions.zotero.dataDir": str(data),
              "extensions.zotero.firstRun2":False, "extensions.zotero.firstRunGuidance":False,

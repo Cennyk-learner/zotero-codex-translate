@@ -290,6 +290,18 @@ function bindPrefEvents() {
   bindShortcutPrefEvents();
 
   const doc = addon.data.prefs!.window.document;
+  const parallel = doc.querySelector<HTMLInputElement>(
+    `#${config.addonRef}-request-concurrency`,
+  );
+  if (parallel) {
+    parallel.value = String(getPref("requestConcurrency"));
+    parallel.addEventListener("change", () => {
+      const count = parallel.valueAsNumber;
+      if (Number.isInteger(count) && parallel.validity.valid)
+        setPref("requestConcurrency", count);
+      else parallel.value = String(getPref("requestConcurrency"));
+    });
+  }
   doc
     .getElementById(config.addonRef + "-source")
     ?.addEventListener("command", () =>
@@ -297,9 +309,10 @@ function bindPrefEvents() {
     );
   const host = doc.getElementById(config.addonRef + "-model-controls");
   if (host)
-    void mountModelControls(host, (model, effort) => {
+    void mountModelControls(host, (model, effort, serviceTier) => {
       setPref("translateModel", model);
       setPref("reasoningEffort", effort);
+      setPref("serviceTier", serviceTier);
     });
   const button = doc.getElementById(
     config.addonRef + "-check",

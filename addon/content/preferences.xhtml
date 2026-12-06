@@ -34,6 +34,20 @@
     </hbox>
     <html:div id="__addonRef__-model-controls"></html:div>
     <hbox align="center">
+      <html:label
+        for="__addonRef__-request-concurrency"
+        data-l10n-id="pref-request-concurrency"
+      ></html:label>
+      <html:input
+        id="__addonRef__-request-concurrency"
+        type="number"
+        min="1"
+        max="8"
+        step="1"
+        style="width: 4em"
+      />
+    </hbox>
+    <hbox align="center">
       <label data-l10n-id="pref-translate-mode"></label>
       <!-- Replace -->
       <box id="__addonRef__-translate-mode-placeholder"></box>

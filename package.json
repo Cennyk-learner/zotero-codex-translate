@@ -10,7 +10,7 @@
   "bugs": {
     "url": "https://github.com/Cennyk-learner/zotero-codex-translate/issues"
   },
-  "version": "0.1.1",
+  "version": "0.1.3",
   "description": "Translate Zotero PDFs with the local Codex CLI and BabelDOC.",
   "keywords": [
     "zotero",

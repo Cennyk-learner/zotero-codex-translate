@@ -7,6 +7,8 @@ import { getString } from "../../utils/locale";
 type WorkerStatus = {
   state: "running" | "ready" | "failed";
   stage?: string;
+  stageCurrent?: number;
+  stageTotal?: number;
   progress?: number;
   error?: string;
   message?: string;
@@ -45,7 +47,8 @@ async function unpackWorker() {
 
 async function runtimeCommand() {
   const configured = getPref("runtimePath")?.trim();
-  if (configured) return configured;
+  if (configured)
+    return Zotero.isWin ? configured.replace(/\//g, "\\") : configured;
   try {
     return await processAPI().pathSearch(Zotero.isWin ? "uv.exe" : "uv");
   } catch {
@@ -160,6 +163,7 @@ export async function checkRuntime() {
         await runWorker("check", id, {
           translateModel: getPref("translateModel"),
           reasoningEffort: getPref("reasoningEffort"),
+          serviceTier: getPref("serviceTier"),
         })
       ).message || ""
     );

@@ -15,7 +15,7 @@ npm test
 - `addon/content/preferences.xhtml`、`src/modules/model-controls.ts` 和 `src/modules/translate/confirm-dialog.ts` 管理设置页、模型选择和批量确认。
 - `src/modules/translate/task.ts`、`persistence.ts` 和 `task-manager.ts` 管理队列、恢复和任务窗口。
 - `src/modules/translate/local-worker.ts` 在当前 Zotero 配置目录准备工作程序，按参数数组启动 uv 或指定 Python，并读取任务进度。
-- `addon/content/worker.py` 使用 BabelDOC 的翻译接口调用 `codex exec`。学术文本从标准输入传递。模型和推理强度分别映射到 `--model` 和 `model_reasoning_effort`。
+- `addon/content/worker.py` 使用 BabelDOC 的翻译接口调用 `codex exec`。学术文本从标准输入传递。模型、推理强度和速度分别传入 `--model`、`model_reasoning_effort` 和 `service_tier`。「跟随本机 Codex」会省略对应参数。每个任务保存确认时选择的值。
 - `src/modules/translate/translate.ts` 导入 PDF，追踪结果附件，并在中断恢复时识别已经导入的版本。
 
 任务临时数据存放在当前 Zotero 配置目录的 `codexpdf/jobs/<任务 ID>/`。工作程序写入原子状态文件，并用操作系统文件锁防止两个进程重复处理同一任务。成功导入后删除临时输出 PDF。任务诊断保留配置快照、状态和错误信息。
@@ -25,7 +25,7 @@ npm test
 在 Windows 上，下面的命令会创建项目内的独立测试配置与文献库，安装当前 XPI，使用实际模型翻译自制 PDF，然后检查两个结果附件及阅读器。模型参数应替换为该 Codex 账户可用的 ID。`--restart` 会让测试实例退出并重新打开，检查任务 ID 和附件数量。这个测试使用所选模型的额度。
 
 ```powershell
-python -X utf8 tests/zotero_smoke.py 'C:/Program Files/Zotero/zotero.exe' --model gpt-6.2-sol --effort low --restart
+python -X utf8 tests/zotero_smoke.py 'C:/Program Files/Zotero/zotero.exe' --model gpt-6.2-sol --effort low --service-tier fast --restart
 ```
 
 用 `--runtime` 可指定 uv 或已安装 BabelDOC 0.8.1 的 Python。运行记录在 `.test-work/zotero-*/profile/smoke.json`。日常开发也可按 `.env.example` 设置开发专用的 Zotero 路径与数据目录，使用 `npm start`。

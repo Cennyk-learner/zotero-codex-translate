@@ -45,6 +45,8 @@ export async function translatePDF(task: TranslationTaskData) {
   updateTaskInList(task.pdfId, {
     status: "translating",
     stage: "queued",
+    stageCurrent: undefined,
+    stageTotal: undefined,
     progress: 0,
     error: "",
   });
@@ -56,10 +58,15 @@ export async function translatePDF(task: TranslationTaskData) {
   const result = await runWorker("run", task.pdfId, task, (status) => {
     if (
       task.status === "translating" &&
-      (status.progress !== task.progress || status.stage !== task.stage)
+      (status.progress !== task.progress ||
+        status.stage !== task.stage ||
+        status.stageCurrent !== task.stageCurrent ||
+        status.stageTotal !== task.stageTotal)
     )
       updateTaskInList(task.pdfId, {
         stage: status.stage,
+        stageCurrent: status.stageCurrent,
+        stageTotal: status.stageTotal,
         progress: status.progress,
       });
   });

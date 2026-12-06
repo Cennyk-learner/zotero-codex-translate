@@ -115,13 +115,26 @@ async function openTaskManager() {
         const task = addon.data.task.translationTaskList[index];
         return {
           status: getStatusText(task.status),
-          progress: `${task.progress || "0"}%`,
+          progress:
+            task.status === "translating" &&
+            ["Automatic Term Extraction", "Translate Paragraphs"].includes(
+              task.stage || "",
+            ) &&
+            task.stageTotal &&
+            task.stageCurrent != null
+              ? `${task.progress ?? 0}% (${task.stageCurrent}/${task.stageTotal})`
+              : `${task.progress ?? 0}%`,
           parentItemTitle: task.parentItemTitle || "-",
           attachmentFilename: task.attachmentFilename || "",
           targetLanguage:
             getLanguageName(task.targetLanguage, Zotero.locale as Language) ||
             "",
-          translateModel: getTranslateModelLabel(task.translateModel) || "",
+          translateModel: [
+            getTranslateModelLabel(task.translateModel),
+            task.serviceTier === "fast" ? "Fast" : "",
+          ]
+            .filter(Boolean)
+            .join(" · "),
           reasoningEffort: task.reasoningEffort || getString("codex-default"),
           translateMode: getTranslateModeLabel(task.translateMode) || "",
           stage: getStageText(task.stage) || "",
@@ -322,7 +335,13 @@ export function updateTaskInList(
   updates: Partial<
     Pick<
       TranslationTaskData,
-      "status" | "stage" | "progress" | "resultAttachmentId" | "error"
+      | "status"
+      | "stage"
+      | "stageCurrent"
+      | "stageTotal"
+      | "progress"
+      | "resultAttachmentId"
+      | "error"
     >
   >,
 ) {
@@ -409,6 +428,7 @@ function getStageText(stage?: string) {
     "Parse Formulas and Styles": getString("task-stage-ParseFormulasAndStyles"),
     "Remove Char Descent": getString("task-stage-RemoveCharDescent"),
     "Translate Paragraphs": getString("task-stage-TranslateParagraphs"),
+    "Automatic Term Extraction": getString("task-stage-ExtractGlossary"),
     Typesetting: getString("task-stage-Typesetting"),
     "Add Fonts": getString("task-stage-AddFonts"),
     "Generate drawing instructions": getString(

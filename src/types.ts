@@ -17,6 +17,8 @@ export type TranslationTaskData = {
   targetLanguage: Language;
   translateModel: string;
   reasoningEffort: string;
+  serviceTier?: string;
+  requestConcurrency?: number;
   translateMode: string;
   dualMode: string;
   enhanceCompatibility: boolean;
@@ -29,6 +31,8 @@ export type TranslationTaskData = {
   customSystemPrompt: string;
   status: Status;
   stage?: string;
+  stageCurrent?: number;
+  stageTotal?: number;
   progress?: number;
   error?: string;
   resultAttachmentId?: number;
