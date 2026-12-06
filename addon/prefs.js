@@ -1,0 +1,21 @@
+/* eslint-disable no-undef */
+pref("runtimePath", "");
+pref("codexPath", "");
+pref("reasoningEffort", "");
+pref("layoutAddress", "");
+pref("targetLanguage", "zh-CN");
+pref("translateMode", "dual");
+pref("translateModel", "");
+pref("enhanceCompatibility", false);
+pref("autoTranslate", false);
+pref("autoOpenPDF", true);
+pref("ocrWorkaround", "auto");
+pref("autoExtractGlossary", false);
+pref("richTextTranslate", true);
+pref("primaryFontFamily", "none");
+pref("dualMode", "lort");
+pref("customSystemPrompt", "");
+pref("enableShortcuts", true);
+pref("shortcutTranslate", "Mod+Shift+B");
+pref("shortcutTaskManager", "Mod+Shift+H");
+pref("layoutModel", "local");

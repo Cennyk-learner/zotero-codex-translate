@@ -1,0 +1,127 @@
+import { getString } from "../utils/locale";
+import { getPref } from "../utils/prefs";
+
+type Model = {
+  slug: string;
+  supported_reasoning_levels?: { effort: string }[];
+};
+const fallbackEfforts = [
+  "none",
+  "minimal",
+  "low",
+  "medium",
+  "high",
+  "xhigh",
+  "max",
+  "ultra",
+];
+const html = "http://www.w3.org/1999/xhtml";
+
+async function readModels(): Promise<Model[]> {
+  try {
+    const env = Cc["@mozilla.org/process/environment;1"].getService(
+      Ci.nsIEnvironment,
+    );
+    const home =
+      env.get("CODEX_HOME") ||
+      PathUtils.join(Services.dirsvc.get("Home", Ci.nsIFile).path, ".codex");
+    const data = JSON.parse(
+      await IOUtils.readUTF8(PathUtils.join(home, "models_cache.json")),
+    );
+    return data.models.filter(
+      (m: Model & { visibility?: string }) =>
+        typeof m.slug === "string" && m.visibility !== "hide",
+    );
+  } catch {
+    return [];
+  }
+}
+
+export async function mountModelControls(
+  host: Element,
+  changed: (model: string, effort: string) => void,
+) {
+  const doc = host.ownerDocument!;
+  const catalog = await readModels();
+  let model = getPref("translateModel") || "";
+  let effort = getPref("reasoningEffort") || "";
+  const standard = getString("codex-default");
+  function menu(labelKey: string) {
+    const row = doc.createElementNS(html, "div") as HTMLDivElement;
+    row.style.cssText = "display:flex;align-items:center;gap:10px;margin:6px 0";
+    const label = doc.createElementNS(html, "label");
+    label.textContent = getString(labelKey);
+    const list = doc.createXULElement("menulist") as XUL.MenuList;
+    list.id = addon.data.config.addonRef + "-" + labelKey;
+    list.setAttribute("aria-label", label.textContent);
+    list.setAttribute("native", "true");
+    list.style.minWidth = "180px";
+    label.setAttribute("for", list.id);
+    const popup = doc.createXULElement("menupopup");
+    list.appendChild(popup);
+    row.append(label, list);
+    host.appendChild(row);
+    return { list, popup, row };
+  }
+  function option(popup: Element, value: string, label: string) {
+    const item = doc.createXULElement("menuitem");
+    item.setAttribute("value", value);
+    item.setAttribute("label", label);
+    popup.appendChild(item);
+  }
+  host.replaceChildren();
+  const models = menu("codex-model");
+  const useDefault = "@default",
+    custom = "@custom";
+  option(models.popup, useDefault, standard);
+  for (const { slug } of catalog) option(models.popup, slug, slug);
+  option(models.popup, custom, getString("codex-custom"));
+  const input = doc.createElementNS(html, "input") as HTMLInputElement;
+  input.type = "text";
+  input.setAttribute("aria-label", getString("codex-custom"));
+  input.placeholder = getString("codex-custom");
+  input.style.width = "180px";
+  models.row.after(input);
+  models.list.value = !model
+    ? useDefault
+    : catalog.some((m) => m.slug === model)
+      ? model
+      : custom;
+  input.hidden = models.list.value !== custom;
+  input.value = input.hidden ? "" : model;
+  const efforts = menu("codex-effort");
+  function refreshEfforts() {
+    const allowed = catalog
+      .find((m) => m.slug === model)
+      ?.supported_reasoning_levels?.map((e) => e.effort);
+    const choices = allowed?.length ? allowed : fallbackEfforts;
+    efforts.popup.replaceChildren();
+    option(efforts.popup, useDefault, standard);
+    for (const value of choices) option(efforts.popup, value, value);
+    if (!choices.includes(effort)) effort = "";
+    efforts.list.value = effort || useDefault;
+  }
+  refreshEfforts();
+  models.list.addEventListener("command", () => {
+    const selected = models.list.value;
+    input.hidden = selected !== custom;
+    model =
+      selected === custom
+        ? input.value.trim()
+        : selected === useDefault
+          ? ""
+          : selected;
+    if (!input.hidden) input.focus();
+    refreshEfforts();
+    changed(model, effort);
+  });
+  input.addEventListener("input", () => {
+    model = input.value.trim();
+    refreshEfforts();
+    changed(model, effort);
+  });
+  efforts.list.addEventListener("command", () => {
+    effort = efforts.list.value === useDefault ? "" : efforts.list.value;
+    changed(model, effort);
+  });
+}

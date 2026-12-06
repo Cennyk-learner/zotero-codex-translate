@@ -1,0 +1,53 @@
+Bilingual PDF Translate
+Attribution, modifications and corresponding source
+
+This independent derivative is distributed under the GNU Affero General
+Public License, version 3 or any later version (AGPL-3.0-or-later).
+The full license is LICENSE in the source tree and content/LICENSE.txt in
+the XPI. See sections 15 and 16 for the warranty and liability terms.
+
+Upstream work
+The Zotero integration, bilingual interface, queue and shortcut components
+are adapted from zotero-immersivetranslate by immersive-translate and its
+contributors. Their rights and the original notices are retained.
+Upstream version 0.0.24, revision d7bf50f516788e195fb841deb36f070e48b16da6
+https://github.com/immersive-translate/zotero-immersivetranslate/tree/d7bf50f516788e195fb841deb36f070e48b16da6
+The upstream project credits the Zotero Plugin Template by windingwind
+and contributors. Its historical bootstrap also credits the Zotero
+team's Make It Red example and Zotero developer documentation.
+https://github.com/windingwind/zotero-plugin-template
+https://www.zotero.org/support/dev/zotero_7_for_developers
+https://github.com/zotero/make-it-red
+
+Modifications by Bilingual PDF Translate contributors, 2026-12-06
+The translation service and account integration were replaced with local
+Codex CLI execution and BabelDOC. New work includes per-job model and
+reasoning settings, the local worker, persistent jobs, attachment import,
+a distinct icon, and integration tests. The public edition uses its own
+bootstrap implementation, repository, issue tracker and update feed.
+
+Bundled JavaScript
+zotero-plugin-toolkit 5.1.2 by windingwind is used under the MIT license.
+Its original copyright and permission notice are in content/toolkit-LICENSE.txt
+in the XPI (addon/content/toolkit-LICENSE.txt in the source). The build
+applies a module-loading compatibility change in zotero-plugin.config.ts.
+https://github.com/windingwind/zotero-plugin-toolkit/tree/17218501bb0b82aac4db04578454f9161023c104
+
+Source and build instructions
+Each tagged release supplies the XPI and corresponding-source archive at
+the same location. The archive includes the plugin sources, build scripts,
+lockfile and the source for the bundled toolkit. See CONTRIBUTING.md.
+https://github.com/Cennyk-learner/zotero-codex-translate/releases
+The plugin settings include a link to the source tag for the installed version.
+
+External runtime components
+BabelDOC 0.8.1 is installed separately. Its distribution declares AGPL-3.0.
+The runtime obtains its own layout model and fonts under their respective
+terms. Users supply their own Codex CLI and model service account.
+https://github.com/funstory-ai/BabelDOC/tree/082cfd5b71eb6372a303dc692102314b7d9f5d43
+https://pypi.org/project/BabelDOC/0.8.1/
+https://developers.openai.com/codex/cli/
+
+The original sample text and preview in docs/example are project-authored
+test materials. Product names identify their projects and interoperability.
+The maintainers of this repository are responsible for this distribution.

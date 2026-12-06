@@ -1,0 +1,74 @@
+{
+  "name": "zotero-codex-translate",
+  "type": "module",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cennyk-learner/zotero-codex-translate.git"
+  },
+  "homepage": "https://github.com/Cennyk-learner/zotero-codex-translate",
+  "bugs": {
+    "url": "https://github.com/Cennyk-learner/zotero-codex-translate/issues"
+  },
+  "version": "0.1.1",
+  "description": "Translate Zotero PDFs with the local Codex CLI and BabelDOC.",
+  "keywords": [
+    "zotero",
+    "babeldoc",
+    "plugin",
+    "pdf-translation",
+    "translation"
+  ],
+  "config": {
+    "addonName": "Bilingual PDF Translate",
+    "addonID": "codex-pdf-translate@local.zotero",
+    "addonRef": "codexpdf",
+    "addonInstance": "CodexPDFTranslate",
+    "prefsPrefix": "extensions.zotero.codexpdf",
+    "xpiName": "zotero-codex-translate"
+  },
+  "author": "Bilingual PDF Translate contributors",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "start": "zotero-plugin serve",
+    "build": "node scripts/build.mjs && tsc --noEmit",
+    "build:dev": "node scripts/build.mjs --dev && tsc --noEmit",
+    "lint:check": "prettier --check . && eslint .",
+    "lint:fix": "prettier --write . && eslint . --fix",
+    "test": "python -m unittest discover -s tests -p test_*.py",
+    "update-deps": "npm update --save"
+  },
+  "dependencies": {
+    "zotero-plugin-toolkit": "5.1.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.23.0",
+    "@types/bluebird": "^3.5.42",
+    "@types/node": "^22.13.13",
+    "@types/react": "^19.1.3",
+    "epubjs": "^0.3.93",
+    "eslint": "^9.23.0",
+    "pdfjs-dist": "^5.2.133",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.28.0",
+    "zotero-plugin-scaffold": "^0.4.1",
+    "zotero-types": "^4.1.0-beta.1"
+  },
+  "prettier": {
+    "printWidth": 80,
+    "tabWidth": 2,
+    "endOfLine": "lf",
+    "overrides": [
+      {
+        "files": [
+          "*.xhtml"
+        ],
+        "options": {
+          "htmlWhitespaceSensitivity": "css"
+        }
+      }
+    ]
+  },
+  "packageManager": "pnpm@10.33.0"
+}

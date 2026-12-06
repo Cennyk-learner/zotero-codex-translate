@@ -1,0 +1,57 @@
+pref-title = General
+pref-enable-autoTranslate =
+    .label = Enable automatic translation
+pref-enable-compatibility =
+    .label = Enable compatibility mode
+pref-enable-compatibility-description = Enabling this will improve PDF compatibility, but will increase the output file size.
+pref-enable-autoExtractGlossary =
+    .label = Automatic Term Extraction
+pref-enable-autoExtractGlossary-description = Improves terminology consistency and uses additional model calls.
+pref-enable-richTextTranslate =
+    .label = Rich text translation
+pref-enable-ocr-workaround = Enable OCR temporary workaround
+pref-enable-ocr-workaround-description = When your scanned/image-based PDF file has undergone OCR processing and is in black text on a white background, you can try enabling the OCR version of the temporary solution. This solution will add white rectangular blocks below the translated text to cover the original content.
+pref-customSystemPrompt = Custom Prompt
+pref-translate-model = Translation model
+pref-translate-mode = Translation mode
+pref-target-language = Target language
+pref-font-family = Font family
+pref-dual-mode = Bilingual display mode
+pref-layout-model = Layout recognition model
+pref-enable-autoOpenPDF =
+    .label = Automatically open translated PDF
+pref-enable-autoTranslate-description = After enabling, newly added PDF files will be automatically translated. PDF files that cannot be parsed into Items are not currently supported for automatic translation.
+pref-shortcuts-settings = Shortcuts
+pref-enable-shortcuts =
+    .label = Enable shortcuts
+pref-shortcuts-description = Defaults use Ctrl on Windows/Linux and Cmd on macOS. Clear a field to disable only that action.
+pref-shortcut-translate = Translate selected items shortcut
+pref-shortcut-task-manager = Open task manager shortcut
+pref-shortcut-reset =
+    .label = Reset
+pref-shortcut-duplicate-error = This shortcut is already used by another plugin action. Plugin shortcuts must be unique.
+pref-shortcut-conflict-guidance = Custom shortcuts may conflict with Zotero or system shortcuts. Conflicting values are allowed, except Shift+letter, which is reserved for Zotero item-list navigation.
+
+pref-translate-settings = Translation
+
+pref-translate-settings-advance = Advance Options
+
+pref-about = About
+pref-about-origin = This independently maintained edition adapts the Zotero plugin by Immersive Translate. Local Codex translation and model and reasoning controls were added on 2026-12-06.
+pref-about-license = You may copy, modify and redistribute this software under AGPL-3.0-or-later. It is provided as is, without warranty. See the included NOTICE.txt and LICENSE.txt.
+pref-about-source =
+    .label = View source and license for this version
+
+pref-about-feedback =
+    .value = GitHub
+pref-about-docs =
+    .value = Documentation
+pref-about-version =
+    .value = { $name } version { $version } Build { $time }
+
+pref-runtime = Runtime executable (uv or Python, optional)
+pref-codex-path = Codex CLI executable (optional)
+pref-runtime-help = The plugin locates uv and Codex automatically. The first run prepares BabelDOC and layout assets. Translation uses the provider configured in your local Codex CLI.
+pref-check =
+    .label = Test selected model
+pref-layout-address = Local layout service address (RPC v2 / v3 only)
